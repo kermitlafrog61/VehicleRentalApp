@@ -1,0 +1,4 @@
+type,id,brand,model,rateHour,rateKm,extra,available
+CAR,C1,Toyota,Corolla,10,2,5,0
+BIKE,B1,Honda,CBR500,6,1,500,1
+CAR,C2,Toyota,Camri,1,2,4,1

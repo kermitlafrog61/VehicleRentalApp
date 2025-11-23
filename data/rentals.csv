@@ -1,0 +1,2 @@
+rentalId,vehicleId,customerName,customerPhone,start,end,distance,cost,closed
+R1,C2,Islam,44554,2025-11-23 21:41:19,2025-11-23 21:42:14,4,9,1
