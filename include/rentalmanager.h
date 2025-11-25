@@ -8,6 +8,23 @@
 #include "vehicle.h"
 #include "rental.h"
 
+enum class RentError
+{
+    None,
+    VehicleNotFound,
+    VehicleNotAvailable,
+    InvalidCustomerName,
+    InvalidCustomerPhone,
+};
+
+enum class ReturnError
+{
+    None,
+    RentalNotFound,
+    AlreadyClosed,
+    InvalidDistance
+};
+
 class RentalManager
 {
 public:
@@ -22,9 +39,10 @@ public:
     // Rental operations
     std::string rentVehicle(const std::string &vehicleId,
                             const std::string &customerName,
-                            const std::string &customerPhone);
+                            const std::string &customerPhone,
+                            RentError &errorOut);
 
-    bool returnVehicle(const std::string &rentalId, double distanceKm);
+    bool returnVehicle(const std::string &rentalId, double distanceKm, ReturnError &err);
 
     // Persistence helpers
     std::vector<std::shared_ptr<Vehicle>> &vehicles();

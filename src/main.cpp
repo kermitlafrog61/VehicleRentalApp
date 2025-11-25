@@ -64,11 +64,11 @@ int main()
 
         else if (choice == 2)
         {
-            
+
             string id, brand, model;
             double hr, km;
             int seats;
-            
+
             cout << "\n--- Add Car ---\n";
             cout << "Enter ID: ";
             cin >> id;
@@ -96,7 +96,7 @@ int main()
             string id, brand, model;
             double hr, km;
             int cc;
-            
+
             cout << "\n--- Add Motorbike ---\n";
             cout << "Enter ID: ";
             cin >> id;
@@ -121,7 +121,7 @@ int main()
 
         else if (choice == 4)
         {
-    
+
             string id, name, phone;
             cout << "\n--- Rent a Vehicle ---\n";
             cout << "Vehicle ID: ";
@@ -131,15 +131,19 @@ int main()
             cout << "Phone: ";
             cin >> phone;
 
-            string rentalId = manager.rentVehicle(id, name, phone);
-            if (rentalId.empty())
-            {
-                cout << "Failed to rent. Vehicle not found or unavailable.\n";
-            }
+            RentError err;
+            string rentalId = manager.rentVehicle(id, name, phone, err);
+
+            if (err == RentError::VehicleNotFound)
+                cout << "ERROR: Vehicle not found.\n";
+            else if (err == RentError::VehicleNotAvailable)
+                cout << "ERROR: Vehicle is not available.\n";
+            else if (err == RentError::InvalidCustomerName)
+                cout << "ERROR: Customer name cannot be empty.\n";
+            else if (err == RentError::InvalidCustomerPhone)
+                cout << "ERROR: Phone number must be numeric and at least 7 digits.\n";
             else
-            {
-                cout << "Rental created. Rental ID: " << rentalId << "\n";
-            }
+                cout << "Rental created! Rental ID: " << rentalId << "\n";
         }
 
         else if (choice == 5)
@@ -152,15 +156,21 @@ int main()
             cout << "Distance traveled (km): ";
             cin >> km;
 
-            if (manager.returnVehicle(rentalId, km))
+            ReturnError err;
+            bool ok = manager.returnVehicle(rentalId, km, err);
+
+            if (!ok)
             {
-                cout << "================================\n";
-                cout << "Vehicle returned successfully.\n";
+                if (err == ReturnError::RentalNotFound)
+                    cout << "ERROR: Rental record not found.\n";
+                else if (err == ReturnError::AlreadyClosed)
+                    cout << "ERROR: Rental already closed.\n";
+                else if (err == ReturnError::InvalidDistance)
+                    cout << "ERROR: Distance must be >= 0.\n";
             }
             else
             {
-                cout << "================================\n";
-                cout << "Return failed. Rental not found.\n";
+                cout << "Vehicle returned successfully.\n";
             }
         }
 
